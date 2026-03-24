@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central de Tarefas</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --text: #182230;
+      --muted: #667085;
+      --line: #e4e7ec;
+      --primary: #2563eb;
+      --primary-2: #1d4ed8;
+      --success: #16a34a;
+      --warning: #f59e0b;
+      --danger: #dc2626;
+      --soft-blue: #eff6ff;
+      --soft-green: #f0fdf4;
+      --soft-orange: #fff7ed;
+      --soft-red: #fef2f2;
+      --shadow: 0 20px 40px rgba(16, 24, 40, 0.08);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+    }
+
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, #dbeafe 0%, transparent 25%),
+        radial-gradient(circle at top right, #e0e7ff 0%, transparent 22%),
+        var(--bg);
+      color: var(--text);
+      padding: 28px;
+    }
+
+    .app {
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a, #1d4ed8);
+      color: white;
+      border-radius: 30px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      line-height: 1.1;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 18px;
+      line-height: 1.6;
+      max-width: 760px;
+      color: rgba(255,255,255,0.88);
+    }
+
+    .hero-badge {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 14px 18px;
+      border-radius: 18px;
+      font-size: 14px;
+      backdrop-filter: blur(8px);
+      min-width: 230px;
+      text-align: center;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 22px;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 10px;
+    }
+
+    .stat-value {
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+    }
+
+    .panel-inner {
+      padding: 28px;
+    }
+
+    .panel-title {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .panel-subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .editing-alert {
+      display: none;
+      background: var(--soft-orange);
+      color: #9a3412;
+      border: 1px solid #fdba74;
+      padding: 14px 16px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .quick-section {
+      margin-bottom: 24px;
+    }
+
+    .quick-label {
+      font-size: 14px;
+      font-weight: 800;
+      color: #344054;
+      margin-bottom: 12px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .quick-btn {
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 18px;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.2s;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .quick-btn:hover {
+      background: var(--soft-blue);
+      border-color: #bfdbfe;
+      transform: translateY(-1px);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #344054;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+      width: 100%;
+      border: 1px solid #d0d5dd;
+      border-radius: 18px;
+      padding: 16px 18px;
+      font-size: 16px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    input,
+    select,
+    textarea {
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37,99,235,0.12);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .btn-edit,
+    .btn-done,
+    .btn-delete {
+      border: none;
+      cursor: pointer;
+      font-weight: 800;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: white;
+      box-shadow: 0 14px 24px rgba(37,99,235,0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #eef2f6;
+      color: #111827;
+    }
+
+    .btn-secondary:hover {
+      background: #e5e7eb;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1.3fr repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .toolbar input,
+    .toolbar select {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+    }
+
+    .tasks-area .panel-inner {
+      padding: 24px;
+    }
+
+    .tasks-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tasks-title {
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .tasks-subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin-top: 4px;
+    }
+
+    .task-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .empty {
+      padding: 42px 20px;
+      text-align: center;
+      border: 2px dashed #d0d5dd;
+      border-radius: 24px;
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .task-card {
+      background: white;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 25px rgba(16,24,40,0.05);
+      overflow: hidden;
+    }
+
+    .task-card.alta {
+      border-left: 8px solid var(--danger);
+    }
+
+    .task-card.media {
+      border-left: 8px solid var(--warning);
+    }
+
+    .task-card.baixa {
+      border-left: 8px solid var(--success);
+    }
+
+    .task-card.atrasada {
+      background: linear-gradient(180deg, #fff, #fff8f8);
+      border-color: #fecaca;
+    }
+
+    .task-body {
+      padding: 24px;
+    }
+
+    .task-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .task-name {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .task-id {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      color: white;
+    }
+
+    .badge.status-pendente {
+      background: var(--danger);
+    }
+
+    .badge.status-andamento {
+      background: var(--warning);
+      color: #3b2f0b;
+    }
+
+    .badge.status-concluida {
+      background: var(--success);
+    }
+
+    .badge-priority {
+      background: #344054;
+      color: white;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .meta-card {
+      background: #f8fafc;
+      border: 1px solid #eef2f7;
+      border-radius: 18px;
+      padding: 16px;
+      min-height: 92px;
+    }
+
+    .meta-label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .meta-value {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .late-warning {
+      display: inline-block;
+      margin-top: 8px;
+      background: var(--soft-red);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .task-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .task-actions button {
+      width: auto;
+      min-width: 130px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      font-size: 15px;
+    }
+
+    .btn-edit {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .btn-done {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-delete {
+      background: var(--danger);
+      color: white;
+    }
+
+    @media (max-width: 1280px) {
+      .stats {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .meta-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      body {
+        padding: 14px;
+      }
+
+      .hero {
+        padding: 24px;
+        border-radius: 24px;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .quick-grid,
+      .form-grid-2,
+      .actions,
+      .toolbar,
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .task-actions button {
+        width: 100%;
+      }
+
+      .task-name {
+        font-size: 21px;
+      }
+
+      .panel-title,
+      .tasks-title {
+        font-size: 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>Central de Tarefas</h1>
+          <p>
+            Organize o administrativo.
+            Registre tarefas rápido, acompanhe prioridades e divida a rotina sem confusão.
+          </p>
+        </div>
+
+        <div class="hero-badge">
+          Sistema integrado com Firebase (Banco de dados de Nay)<br>
+          <strong>arquivo único</strong>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">Total</div>
+          <div class="stat-value" id="statTotal">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Pendentes</div>
+          <div class="stat-value" id="statPendentes">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Em andamento</div>
+          <div class="stat-value" id="statAndamento">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Concluídas</div>
+          <div class="stat-value" id="statConcluidas">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Atrasadas</div>
+          <div class="stat-value" id="statAtrasadas">0</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div class="panel">
+        <div class="panel-inner">
+          <div class="panel-title">Nova tarefa</div>
+          <div class="panel-subtitle">
+            Cadastre uma demanda rapidamente. Você também pode usar os atalhos prontos.
+          </div>
+
+          <div class="editing-alert" id="editingAlert">
+            Você está editando uma tarefa.
+          </div>
+
+          <div class="quick-section">
+            <div class="quick-label">Acesso rápido</div>
+            <div class="quick-grid">
+              <button class="quick-btn" type="button" data-modelo="Cobrança">+ Cobrança</button>
+              <button class="quick-btn" type="button" data-modelo="Matrícula">+ Matrícula</button>
+              <button class="quick-btn" type="button" data-modelo="Documento">+ Documento</button>
+              <button class="quick-btn" type="button" data-modelo="Atendimento">+ Atendimento</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="tipo">Tipo da tarefa</label>
+            <select id="tipo">
+              <option value="Cobrança">Cobrança</option>
+              <option value="Matrícula">Matrícula</option>
+              <option value="Documento">Documento</option>
+              <option value="Atendimento">Atendimento</option>
+              <option value="Pagamento">Pagamento</option>
+              <option value="Relatório">Relatório</option>
+              <option value="Pendência">Pendência</option>
+            </select>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="responsavel">Responsável</label>
+              <select id="responsavel">
+                <option value="Nayane">Nay Cordeiro</option>
+                <option value="Colega">Jai Guimarães</option>
+                <option value="Ambas">Lila Bispo</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="prioridade">Prioridade</label>
+              <select id="prioridade">
+                <option value="baixa">Baixa</option>
+                <option value="media">Média</option>
+                <option value="alta">Alta</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="status">Status</label>
+              <select id="status">
+                <option value="pendente">Pendente</option>
+                <option value="em andamento">Em andamento</option>
+                <option value="concluída">Concluída</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="prazo">Prazo</label>
+              <input type="date" id="prazo" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="obs">Observação</label>
+            <textarea id="obs" placeholder="Ex.: Maria Clara - boleto março"></textarea>
+          </div>
+
+          <div class="actions">
+            <button class="btn-primary" id="btnSalvar">Salvar tarefa</button>
+            <button class="btn-secondary" id="btnLimpar" type="button">Limpar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel tasks-area">
+        <div class="panel-inner">
+          <div class="tasks-header">
+            <div>
+              <div class="tasks-title">Tarefas cadastradas</div>
+              <div class="tasks-subtitle">
+                Visualize, filtre, edite e acompanhe tudo em um só lugar.
+              </div>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <input type="text" id="busca" placeholder="Buscar por observação, tipo ou responsável" />
+
+            <select id="filtroResponsavel">
+              <option value="">Todos responsáveis</option>
+              <option value="Nayane">Nay Cordeiro</option>
+              <option value="Colega">Lila Bispo</option>
+              <option value="Ambas">Jai Guimarães</option>
+            </select>
+
+            <select id="filtroStatus">
+              <option value="">Todos status</option>
+              <option value="pendente">Pendente</option>
+              <option value="em andamento">Em andamento</option>
+              <option value="concluída">Concluída</option>
+            </select>
+
+            <select id="filtroPrioridade">
+              <option value="">Todas prioridades</option>
+              <option value="alta">Alta</option>
+              <option value="media">Média</option>
+              <option value="baixa">Baixa</option>
+            </select>
+
+            <select id="filtroPrazo">
+              <option value="">Todos os prazos</option>
+              <option value="hoje">Hoje</option>
+              <option value="atrasadas">Atrasadas</option>
+              <option value="semPrazo">Sem prazo</option>
+            </select>
+          </div>
+
+          <div class="task-list" id="lista">
+            <div class="empty">Carregando tarefas...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      getDocs,
+      deleteDoc,
+      doc,
+      updateDoc,
+      serverTimestamp,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBCkHa_DbT3c-fl0csSfZNZCUNDB6uFdJM",
+      authDomain: "gerenciadortarefas-5ab93.firebaseapp.com",
+      projectId: "gerenciadortarefas-5ab93",
+      storageBucket: "gerenciadortarefas-5ab93.firebasestorage.app",
+      messagingSenderId: "1053978555776",
+      appId: "1:1053978555776:web:48b839617703af29c23d65"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const tipo = document.getElementById("tipo");
+    const responsavel = document.getElementById("responsavel");
+    const prioridade = document.getElementById("prioridade");
+    const status = document.getElementById("status");
+    const prazo = document.getElementById("prazo");
+    const obs = document.getElementById("obs");
+
+    const busca = document.getElementById("busca");
+    const filtroResponsavel = document.getElementById("filtroResponsavel");
+    const filtroStatus = document.getElementById("filtroStatus");
+    const filtroPrioridade = document.getElementById("filtroPrioridade");
+    const filtroPrazo = document.getElementById("filtroPrazo");
+
+    const btnSalvar = document.getElementById("btnSalvar");
+    const btnLimpar = document.getElementById("btnLimpar");
+    const lista = document.getElementById("lista");
+    const editingAlert = document.getElementById("editingAlert");
+
+    const statTotal = document.getElementById("statTotal");
+    const statPendentes = document.getElementById("statPendentes");
+    const statAndamento = document.getElementById("statAndamento");
+    const statConcluidas = document.getElementById("statConcluidas");
+    const statAtrasadas = document.getElementById("statAtrasadas");
+
+    let tarefasCache = [];
+    let editandoId = null;
+
+    function hojeISO() {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      return d.toISOString().split("T")[0];
+    }
+
+    function isAtrasada(tarefa) {
+      return !!tarefa.prazo && tarefa.prazo < hojeISO() && tarefa.status !== "concluída";
+    }
+
+    function limparCampos() {
+      tipo.value = "Cobrança";
+      responsavel.value = "Nayane";
+      prioridade.value = "baixa";
+      status.value = "pendente";
+      prazo.value = "";
+      obs.value = "";
+      editandoId = null;
+      btnSalvar.textContent = "Salvar tarefa";
+      editingAlert.style.display = "none";
+    }
+
+    function aplicarModelo(modelo) {
+      tipo.value = modelo;
+      status.value = "pendente";
+
+      if (modelo === "Cobrança" || modelo === "Pagamento" || modelo === "Pendência") {
+        prioridade.value = "alta";
+      } else if (modelo === "Documento" || modelo === "Matrícula") {
+        prioridade.value = "media";
+      } else {
+        prioridade.value = "baixa";
+      }
+    }
+
+    function formatarDataRegistro(data) {
+      if (!data) return "-";
+      if (data.seconds) {
+        return new Date(data.seconds * 1000).toLocaleString("pt-BR");
+      }
+      return new Date(data).toLocaleString("pt-BR");
+    }
+
+    function atualizarDashboard() {
+      statTotal.textContent = tarefasCache.length;
+      statPendentes.textContent = tarefasCache.filter(t => t.status === "pendente").length;
+      statAndamento.textContent = tarefasCache.filter(t => t.status === "em andamento").length;
+      statConcluidas.textContent = tarefasCache.filter(t => t.status === "concluída").length;
+      statAtrasadas.textContent = tarefasCache.filter(t => isAtrasada(t)).length;
+    }
+
+    function aplicarFiltros(tarefas) {
+      const termo = busca.value.trim().toLowerCase();
+
+      const filtradas = tarefas.filter((t) => {
+        const okBusca =
+          !termo ||
+          (t.tipo || "").toLowerCase().includes(termo) ||
+          (t.responsavel || "").toLowerCase().includes(termo) ||
+          (t.obs || "").toLowerCase().includes(termo);
+
+        const okResponsavel = !filtroResponsavel.value || t.responsavel === filtroResponsavel.value;
+        const okStatus = !filtroStatus.value || t.status === filtroStatus.value;
+        const okPrioridade = !filtroPrioridade.value || t.prioridade === filtroPrioridade.value;
+
+        let okPrazo = true;
+        if (filtroPrazo.value === "hoje") okPrazo = t.prazo === hojeISO();
+        if (filtroPrazo.value === "atrasadas") okPrazo = isAtrasada(t);
+        if (filtroPrazo.value === "semPrazo") okPrazo = !t.prazo;
+
+        return okBusca && okResponsavel && okStatus && okPrioridade && okPrazo;
+      });
+
+      const peso = { alta: 3, media: 2, baixa: 1 };
+
+      filtradas.sort((a, b) => {
+        const aAtrasada = isAtrasada(a) ? 1 : 0;
+        const bAtrasada = isAtrasada(b) ? 1 : 0;
+        if (aAtrasada !== bAtrasada) return bAtrasada - aAtrasada;
+
+        const pa = peso[a.prioridade] || 0;
+        const pb = peso[b.prioridade] || 0;
+        if (pa !== pb) return pb - pa;
+
+        if (a.status === "concluída" && b.status !== "concluída") return 1;
+        if (a.status !== "concluída" && b.status === "concluída") return -1;
+
+        return (b.chamado || 0) - (a.chamado || 0);
+      });
+
+      return filtradas;
+    }
+
+    function renderizarTarefas() {
+      atualizarDashboard();
+      const tarefas = aplicarFiltros(tarefasCache);
+
+      if (!tarefas.length) {
+        lista.innerHTML = `<div class="empty">Nenhuma tarefa encontrada.</div>`;
+        return;
+      }
+
+      lista.innerHTML = "";
+
+      tarefas.forEach((tarefa) => {
+        const atrasada = isAtrasada(tarefa);
+
+        let classeStatus = "status-pendente";
+        if (tarefa.status === "em andamento") classeStatus = "status-andamento";
+        if (tarefa.status === "concluída") classeStatus = "status-concluida";
+
+        const card = document.createElement("div");
+        card.className = `task-card ${tarefa.prioridade} ${atrasada ? "atrasada" : ""}`;
+
+        card.innerHTML = `
+          <div class="task-body">
+            <div class="task-top">
+              <div>
+                <div class="task-name">${tarefa.tipo}</div>
+                <div class="task-id">Chamado #${tarefa.chamado || "-"}</div>
+              </div>
+
+              <div class="badges">
+                <span class="badge ${classeStatus}">${tarefa.status}</span>
+                <span class="badge badge-priority">Prioridade ${tarefa.prioridade}</span>
+              </div>
+            </div>
+
+            <div class="meta-grid">
+              <div class="meta-card">
+                <div class="meta-label">Responsável</div>
+                <div class="meta-value">${tarefa.responsavel || "-"}</div>
+              </div>
+
+              <div class="meta-card">
+                <div class="meta-label">Prazo</div>
+                <div class="meta-value">${tarefa.prazo || "-"}</div>
+                ${atrasada ? `<div class="late-warning">Tarefa atrasada</div>` : ""}
+              </div>
+
+              <div class="meta-card">
+                <div class="meta-label">Observação</div>
+                <div class="meta-value">${tarefa.obs || "-"}</div>
+              </div>
+
+              <div class="meta-card">
+                <div class="meta-label">Registrado em</div>
+                <div class="meta-value">${formatarDataRegistro(tarefa.dataRegistro)}</div>
+              </div>
+            </div>
+
+            <div class="task-actions">
+              <button class="btn-edit" data-editar="${tarefa.id}">Editar</button>
+              <button class="btn-done" data-concluir="${tarefa.id}">Concluir</button>
+              <button class="btn-delete" data-excluir="${tarefa.id}">Excluir</button>
+            </div>
+          </div>
+        `;
+
+        lista.appendChild(card);
+      });
+
+      document.querySelectorAll("[data-editar]").forEach((btn) => {
+        btn.addEventListener("click", () => carregarParaEdicao(btn.dataset.editar));
+      });
+
+      document.querySelectorAll("[data-concluir]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await concluirTarefa(btn.dataset.concluir);
+        });
+      });
+
+      document.querySelectorAll("[data-excluir]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const ok = confirm("Tem certeza que deseja excluir esta tarefa?");
+          if (ok) await excluirTarefa(btn.dataset.excluir);
+        });
+      });
+    }
+
+    async function carregarTarefas() {
+      try {
+        const q = query(collection(db, "tarefas"), orderBy("chamado", "desc"));
+        const snapshot = await getDocs(q);
+
+        tarefasCache = snapshot.docs.map((item) => ({
+          id: item.id,
+          ...item.data()
+        }));
+
+        renderizarTarefas();
+      } catch (error) {
+        console.error("Erro ao carregar tarefas:", error);
+        lista.innerHTML = `<div class="empty">Erro ao carregar tarefas. Verifique Firestore, regras e índice.</div>`;
+      }
+    }
+
+    async function salvarTarefa() {
+      const tarefa = {
+        tipo: tipo.value,
+        responsavel: responsavel.value,
+        prioridade: prioridade.value,
+        status: status.value,
+        prazo: prazo.value,
+        obs: obs.value.trim()
+      };
+
+      try {
+        if (editandoId) {
+          await updateDoc(doc(db, "tarefas", editandoId), tarefa);
+          alert("Tarefa atualizada com sucesso!");
+        } else {
+          await addDoc(collection(db, "tarefas"), {
+            ...tarefa,
+            chamado: Date.now(),
+            dataRegistro: serverTimestamp()
+          });
+          alert("Tarefa salva com sucesso!");
+        }
+
+        limparCampos();
+        await carregarTarefas();
+      } catch (error) {
+        console.error("Erro ao salvar tarefa:", error);
+        alert("Erro ao salvar tarefa. Veja o console.");
+      }
+    }
+
+    async function concluirTarefa(id) {
+      try {
+        await updateDoc(doc(db, "tarefas", id), {
+          status: "concluída"
+        });
+        await carregarTarefas();
+      } catch (error) {
+        console.error("Erro ao concluir tarefa:", error);
+      }
+    }
+
+    async function excluirTarefa(id) {
+      try {
+        await deleteDoc(doc(db, "tarefas", id));
+        await carregarTarefas();
+      } catch (error) {
+        console.error("Erro ao excluir tarefa:", error);
+      }
+    }
+
+    function carregarParaEdicao(id) {
+      const tarefa = tarefasCache.find((t) => t.id === id);
+      if (!tarefa) return;
+
+      tipo.value = tarefa.tipo || "Cobrança";
+      responsavel.value = tarefa.responsavel || "Nayane";
+      prioridade.value = tarefa.prioridade || "baixa";
+      status.value = tarefa.status || "pendente";
+      prazo.value = tarefa.prazo || "";
+      obs.value = tarefa.obs || "";
+
+      editandoId = id;
+      btnSalvar.textContent = "Atualizar tarefa";
+      editingAlert.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-modelo]").forEach((btn) => {
+      btn.addEventListener("click", () => aplicarModelo(btn.dataset.modelo));
+    });
+
+    btnSalvar.addEventListener("click", salvarTarefa);
+    btnLimpar.addEventListener("click", limparCampos);
+
+    busca.addEventListener("input", renderizarTarefas);
+    filtroResponsavel.addEventListener("change", renderizarTarefas);
+    filtroStatus.addEventListener("change", renderizarTarefas);
+    filtroPrioridade.addEventListener("change", renderizarTarefas);
+    filtroPrazo.addEventListener("change", renderizarTarefas);
+
+    limparCampos();
+    carregarTarefas();
+  </script>
+</body>
+</html>
